@@ -135,9 +135,9 @@ int DSK::GetMinSect( void ) {
 int DSK::GetPosData( int track, int sect, bool SectPhysique ) {
     // Recherche position secteur
     int Pos = sizeof( CPCEMUEnt );
-    CPCEMUTrack * tr = ( CPCEMUTrack * )&ImgDsk[ Pos ];
     short SizeByte;
     for ( int t = 0; t <= track; t++ ) {
+        CPCEMUTrack * tr = ( CPCEMUTrack * )&ImgDsk[ Pos ];
         Pos += sizeof( CPCEMUTrack );
         for ( int s = 0; s < tr->NbSect; s++ ) {
             if ( t == track ) {
